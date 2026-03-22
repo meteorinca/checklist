@@ -90,14 +90,28 @@ document.getElementById("importMdInput").addEventListener("change", importMarkdo
 document.getElementById("printBtn").addEventListener("click", () => window.print());
 document.getElementById("resetDemoBtn").addEventListener("click", loadDemo);
 
-checklistTitleInput.addEventListener("input", (e) => {
+previewChecklistTitle.addEventListener("blur", (e) => {
+  const current = getActiveChecklist();
+  if (!current) return;
+  current.title = e.target.textContent.trim();
+  persistAndRender();
+});
+
+previewChecklistSubtitle.addEventListener("blur", (e) => {
+  const current = getActiveChecklist();
+  if (!current) return;
+  current.subtitle = e.target.textContent.trim();
+  persistAndRender();
+});
+
+checklistTitleInput.addEventListener("change", (e) => {
   const current = getActiveChecklist();
   if (!current) return;
   current.title = e.target.value;
   persistAndRender();
 });
 
-checklistSubtitleInput.addEventListener("input", (e) => {
+checklistSubtitleInput.addEventListener("change", (e) => {
   const current = getActiveChecklist();
   if (!current) return;
   current.subtitle = e.target.value;
@@ -287,7 +301,7 @@ function renderSectionEditors() {
     const moveDownBtn = sectionNode.querySelector(".move-down-btn");
 
     titleInput.value = section.title || "";
-    titleInput.addEventListener("input", (e) => {
+    titleInput.addEventListener("change", (e) => {
       section.title = e.target.value;
       persistAndRender();
     });
@@ -332,12 +346,12 @@ function renderSectionEditors() {
       leftInput.value = item.left || "";
       rightInput.value = item.right || "";
 
-      leftInput.addEventListener("input", (e) => {
+      leftInput.addEventListener("change", (e) => {
         item.left = e.target.value;
         persistAndRender();
       });
 
-      rightInput.addEventListener("input", (e) => {
+      rightInput.addEventListener("change", (e) => {
         item.right = e.target.value;
         persistAndRender();
       });
@@ -370,8 +384,12 @@ function renderPreview() {
   const current = getActiveChecklist();
   if (!current) return;
 
-  previewChecklistTitle.textContent = (current.title || "NORMAL CHECKLIST").toUpperCase();
-  previewChecklistSubtitle.textContent = current.subtitle || "AIRCRAFT / TYPE";
+  if (document.activeElement !== previewChecklistTitle) {
+    previewChecklistTitle.textContent = (current.title || "NORMAL CHECKLIST").toUpperCase();
+  }
+  if (document.activeElement !== previewChecklistSubtitle) {
+    previewChecklistSubtitle.textContent = current.subtitle || "AIRCRAFT / TYPE";
+  }
 
   previewSectionsLeft.innerHTML = "";
   previewSectionsRight.innerHTML = "";
