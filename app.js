@@ -77,7 +77,9 @@ const checklistSubtitleInput = document.getElementById("checklistSubtitleInput")
 const sectionsEditor = document.getElementById("sectionsEditor");
 const previewChecklistTitle = document.getElementById("previewChecklistTitle");
 const previewChecklistSubtitle = document.getElementById("previewChecklistSubtitle");
-const previewSections = document.getElementById("previewSections");
+
+const previewSectionsLeft = document.getElementById("previewSectionsLeft");
+const previewSectionsRight = document.getElementById("previewSectionsRight");
 
 document.getElementById("newChecklistBtn").addEventListener("click", createChecklist);
 document.getElementById("duplicateChecklistBtn").addEventListener("click", duplicateChecklist);
@@ -371,40 +373,55 @@ function renderPreview() {
   previewChecklistTitle.textContent = (current.title || "NORMAL CHECKLIST").toUpperCase();
   previewChecklistSubtitle.textContent = current.subtitle || "AIRCRAFT / TYPE";
 
-  previewSections.innerHTML = "";
+  previewSectionsLeft.innerHTML = "";
+  previewSectionsRight.innerHTML = "";
 
-  current.sections.forEach(section => {
-    const sectionEl = document.createElement("div");
-    sectionEl.className = "preview-section";
+  const sections = current.sections || [];
+  const splitIndex = Math.ceil(sections.length / 2);
 
-    const titleEl = document.createElement("div");
-    titleEl.className = "preview-section-title";
-    titleEl.textContent = section.title || "UNTITLED";
+  const leftSections = sections.slice(0, splitIndex);
+  const rightSections = sections.slice(splitIndex);
 
-    const itemsEl = document.createElement("div");
-    itemsEl.className = "preview-items";
-
-    (section.items || []).forEach(item => {
-      const row = document.createElement("div");
-      row.className = "preview-row";
-
-      const left = document.createElement("div");
-      left.className = "preview-left";
-      left.textContent = item.left || "";
-
-      const right = document.createElement("div");
-      right.className = "preview-right";
-      right.textContent = item.right || "";
-
-      row.appendChild(left);
-      row.appendChild(right);
-      itemsEl.appendChild(row);
-    });
-
-    sectionEl.appendChild(titleEl);
-    sectionEl.appendChild(itemsEl);
-    previewSections.appendChild(sectionEl);
+  leftSections.forEach(section => {
+    previewSectionsLeft.appendChild(buildPreviewSection(section));
   });
+
+  rightSections.forEach(section => {
+    previewSectionsRight.appendChild(buildPreviewSection(section));
+  });
+}
+function buildPreviewSection(section) {
+  const sectionEl = document.createElement("div");
+  sectionEl.className = "preview-section";
+
+  const titleEl = document.createElement("div");
+  titleEl.className = "preview-section-title";
+  titleEl.textContent = section.title || "UNTITLED";
+
+  const itemsEl = document.createElement("div");
+  itemsEl.className = "preview-items";
+
+  (section.items || []).forEach(item => {
+    const row = document.createElement("div");
+    row.className = "preview-row";
+
+    const left = document.createElement("div");
+    left.className = "preview-left";
+    left.textContent = item.left || "";
+
+    const right = document.createElement("div");
+    right.className = "preview-right";
+    right.textContent = item.right || "";
+
+    row.appendChild(left);
+    row.appendChild(right);
+    itemsEl.appendChild(row);
+  });
+
+  sectionEl.appendChild(titleEl);
+  sectionEl.appendChild(itemsEl);
+
+  return sectionEl;
 }
 
 function exportMarkdown() {
