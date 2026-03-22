@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moeing Checklist Maker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar no-print">
+            <div class="sidebar-header">
+                <h2>Moeing</h2>
+                <button id="add-checklist-btn" class="btn-primary">+ New Checklist</button>
+            </div>
+            <ul id="checklist-list"></ul>
+            <div class="sidebar-footer">
+                <button id="import-btn" class="btn-secondary">Import .MD</button>
+                <input type="file" id="file-input" style="display:none" accept=".md">
+            </div>
+        </aside>
+
+        <main class="editor-container">
+            <header class="editor-toolbar no-print">
+                <div class="toolbar-group">
+                    <button id="save-btn" class="btn-success">Save Changes</button>
+                    <button id="export-btn" class="btn-secondary">Export MD</button>
+                    <button id="print-btn" class="btn-secondary">Print / PDF</button>
+                </div>
+                <button id="delete-btn" class="btn-danger">Delete Checklist</button>
+            </header>
+
+            <div id="checklist-canvas" class="checklist-canvas">
+                <div class="print-header">
+                    <div class="brand-title">MOEING</div>
+                    <div class="checklist-type" contenteditable="true" id="checklist-title-display">NORMAL CHECKLIST</div>
+                </div>
+
+                <div id="sections-container">
+                    </div>
+
+                <button id="add-section-btn" class="btn-outline no-print">+ Add Section</button>
+                
+                <footer class="print-footer">
+                    <p>© Moeing Maker - NOT FOR REAL FLIGHT USE</p>
+                </footer>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
